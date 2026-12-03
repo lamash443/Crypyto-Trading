@@ -2,26 +2,26 @@
 <html lang="en" data-bs-theme="light">
 
 <head>
-  <title>Shared By NULLPHPSCRIPT.COM - Bitrader - Professional Multipurpose HTML Template for Your Crypto, Forex, Stocks & Day Trading Business </title>
+  <title>Goldbit - Professional Crypto, Forex, Stocks &amp; Day Trading Platform</title>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Sites meta Data -->
   <meta name="application-name"
-    content="Bitrader - Professional Multipurpose HTML Template for Your Crypto, Forex, Stocks & Day Trading Business">
-  <meta name="author" content="thetork">
-  <meta name="keywords" content="Bitrader, Crypto, Forex, and Stocks Trading Business">
+    content="Goldbit - Professional Crypto, Forex, Stocks & Day Trading Platform">
+  <meta name="author" content="Goldbit">
+  <meta name="keywords" content="Goldbit, Crypto, Forex, and Stocks Trading Business">
   <meta name="description"
-    content="Experience the power of Bitrader, the ultimate HTML template designed to transform your trading business. With its sleek design and advanced features, Bitrader empowers you to showcase your expertise, engage clients, and dominate the markets. Elevate your online presence and unlock new trading possibilities with Bitrader.">
+    content="Experience the power of Goldbit, the ultimate trading platform designed to transform your business with precision analytics and 24/7 customer support.">
 
   <!-- OG meta data -->
   <meta property="og:title"
-    content="Bitrader - Professional Multipurpose HTML Template for Your Crypto, Forex, Stocks & Day Trading Business">
-  <meta property="og:site_name" content=Bitrader>
-  <meta property="og:url" content="https://thetork.com/demos/html/bitrader/">
+    content="Goldbit - Professional Crypto, Forex, Stocks & Day Trading Platform">
+  <meta property="og:site_name" content="Goldbit">
+  <meta property="og:url" content="{{ url('/') }}">
   <meta property="og:description"
-    content="Welcome to Bitrader, the game-changing HTML template meticulously crafted to revolutionize your trading business. With its sleek and modern design, Bitrader provides a cutting-edge platform to showcase your expertise, attract clients, and stay ahead in the competitive trading markets.">
+    content="Welcome to Goldbit, a cutting-edge crypto trading platform built for seamless execution and global markets.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/og.png">
 
@@ -38,7 +38,7 @@
 
 
   <!-- main css for template -->
-  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
@@ -46,7 +46,7 @@
 
   <!-- ===============>> Preloader start here <<================= -->
   <div class="preloader">
-    <img src="{{ asset('assets/images/logo/preloader.png') }}" alt="preloader icon">
+    <x-goldbit-logo :icon-only="true" size="lg" />
   </div>
   <!-- ===============>> Preloader end here <<================= -->
 
@@ -69,63 +69,75 @@
       <div class="container">
         <div class="header-wrapper">
           <div class="logo">
-            <a href="{{ url('/') }}">
-              <img class="dark" src="{{ asset('assets/images/logo/logo.png') }}" alt="logo">
+            <a href="{{ url('/') }}" aria-label="Goldbit Home">
+              <x-goldbit-logo variant="dark" />
             </a>
           </div>
           <div class="menu-area">
             <ul class="menu menu--style1">
-              <li><a href="{{ url('/') }}">Home</a></li>
-              <li>
-                <a href="#">Services</a>
+              <li class="menu-item-has-children">
+                <a href="{{ url('/#buy-crypto') }}">Buy Crypto</a>
                 <ul class="submenu">
-                  <li><a href="services.html">Services</a></li>
-                  <li><a href="service-details.html">Services Details</a></li>
+                  <li><a href="{{ url('/#buy-crypto') }}">Buy with Card</a></li>
+                  <li><a href="{{ url('/#buy-crypto') }}">Buy with Bank Transfer</a></li>
+                  <li><a href="{{ url('/#buy-crypto') }}">P2P Trading</a></li>
+                  <li><a href="{{ url('/#buy-crypto') }}">Convert Crypto</a></li>
                 </ul>
               </li>
-              <li>
-                <a href="#">About</a>
+              <li class="menu-item-has-children">
+                <a href="{{ url('/#markets') }}">Markets</a>
                 <ul class="submenu">
-                  <li><a href="about.html">About Us</a></li>
-                  <li><a href="price.html">Price</a></li>
-                  <li><a href="team.html">Team</a></li>
-                  <li><a href="team-2.html">Team 2</a></li>
-                  <li><a href="team-details.html">Team Details</a></li>
+                  <li><a href="{{ url('/#markets') }}">Spot Markets</a></li>
+                  <li><a href="{{ url('/#markets') }}">Futures Markets</a></li>
+                  <li><a href="{{ url('/#markets') }}">Market Overview</a></li>
+                  <li><a href="{{ url('/#markets') }}">Price Alerts</a></li>
                 </ul>
               </li>
-
-              <li>
-                <a href="#">Pages</a>
+              <li class="menu-item-has-children">
+                <a href="{{ url('/#trade') }}">Trade</a>
                 <ul class="submenu">
-                  <li><a href="blogs.html">Blogs</a></li>
-                  <li><a href="blog-sidebar.html">Blog - Side Bar</a></li>
-                  <li><a href="blog-details.html">Blog Details</a></li>
-                  <li><a href="{{ route('register') }}">Sign Up</a></li>
-                  <li><a href="signup-2.html">Sign Up 2</a></li>
-                  <li><a href="{{ route('login') }}">Sign In</a></li>
-                  <li><a href="signin-2.html">Sign In 2</a></li>
-                  <li><a href="{{ route('password.request') }}">Reset Password</a></li>
-                  <li><a href="forgot-pass-2.html">Reset Password 2</a></li>
-                  <li><a href="404.html">404 Error</a></li>
+                  <li><a href="{{ url('/#trade') }}">Spot Trading</a></li>
+                  <li><a href="{{ url('/#trade') }}">Margin Trading</a></li>
+                  <li><a href="{{ url('/#trade') }}">Futures Trading</a></li>
+                  <li><a href="{{ url('/#trade') }}">Copy Trading</a></li>
                 </ul>
-
               </li>
-              <li>
-                <a href="contact.html">Contact Us</a>
+              <li class="menu-item-has-children">
+                <a href="{{ url('/#features') }}">Features</a>
+                <ul class="submenu">
+                  <li><a href="{{ url('/#features') }}">Security</a></li>
+                  <li><a href="{{ url('/#features') }}">Fast Transactions</a></li>
+                  <li><a href="{{ url('/#features') }}">Multi-Currency</a></li>
+                  <li><a href="{{ url('/#features') }}">API Access</a></li>
+                </ul>
               </li>
+              <li class="menu-item-has-children">
+                <a href="{{ url('/#earn') }}">Earn</a>
+                <ul class="submenu">
+                  <li><a href="{{ url('/#earn') }}">Staking</a></li>
+                  <li><a href="{{ url('/#earn') }}">Savings</a></li>
+                  <li><a href="{{ url('/#earn') }}">Liquidity Mining</a></li>
+                  <li><a href="{{ url('/#earn') }}">Referral Program</a></li>
+                </ul>
+              </li>
+              <li><a href="{{ url('/#contact') }}">Contact Us</a></li>
             </ul>
-
           </div>
           <div class="header-action">
             <div class="menu-area">
-              <div class="header-btn">
-                <a href="{{ route('login') }}" class="trk-btn trk-btn--login">
-                  <span>Login</span>
-                </a>
-                <a href="{{ route('register') }}" class="trk-btn trk-btn--signup">
-                  <span>Signup</span>
-                </a>
-              </div>
+              @if (request()->routeIs('register'))
+                <div class="header-btn">
+                  <a href="{{ route('login') }}" class="trk-btn trk-btn--login">
+                    <span>Login</span>
+                  </a>
+                </div>
+              @elseif (request()->routeIs('login'))
+                <div class="header-btn">
+                  <a href="{{ route('register') }}" class="trk-btn trk-btn--signup">
+                    <span>Signup</span>
+                  </a>
+                </div>
+              @endif
 
               <!-- toggle icons -->
               <div class="header-bar d-lg-none header-bar--style1">
@@ -141,148 +153,9 @@
   </header>
   <!-- ===============>> Header section end here <<================= -->
 
-
-
-
-
-  {{ $slot }}
-
-  <!-- ===============>> footer start here <<================= -->
-  <footer class="footer ">
-    <div class="container">
-      <div class="footer__wrapper">
-        <div class="footer__top footer__top--style1">
-          <div class="row gy-5 gx-4">
-            <div class="col-md-6">
-              <div class="footer__about">
-                <a href="{{ url('/') }}" class="footer__about-logo"><img src="{{ asset('assets/images/logo/logo-dark.png') }}"
-                    alt="Logo"></a>
-                <p class="footer__about-moto ">Welcome to our trading site! We offer the best, most
-                  affordable products and services around. Shop now and start finding great deals!</p>
-                <div class="footer__app">
-                  <div class="footer__app-item footer__app-item--apple">
-                    <div class="footer__app-inner">
-                      <div class="footer__app-thumb">
-                        <a href="https://www.apple.com/app-store/" target="_blank" class="stretched-link">
-                          <img src="{{ asset('assets/images/footer/apple.png') }}" alt="apple-icon">
-                        </a>
-                      </div>
-                      <div class="footer__app-content">
-                        <span>Download on the</span>
-                        <p class="mb-0">App Store</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="footer__app-item footer__app-item--playstore">
-                    <div class="footer__app-inner">
-                      <div class="footer__app-thumb">
-                        <a href="https://play.google.com/store" target="_blank" class="stretched-link">
-                          <img src="{{ asset('assets/images/footer/play.png') }}" alt="playstore-icon">
-                        </a>
-                      </div>
-                      <div class="footer__app-content">
-                        <span>GET IT ON</span>
-                        <p class="mb-0">Google Play</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-2 col-sm-4 col-6">
-              <div class="footer__links">
-                <div class="footer__links-tittle">
-                  <h6>Quick links</h6>
-                </div>
-                <div class="footer__links-content">
-                  <ul class="footer__linklist">
-                    <li class="footer__linklist-item"> <a href="about.html">About Us</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="team.html">Teams</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="service.html">Services</a> </li>
-                    <li class="footer__linklist-item"> <a href="#">Features</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-            </div>
-            <div class="col-md-2 col-sm-4 col-6">
-              <div class="footer__links">
-                <div class="footer__links-tittle">
-                  <h6>Support</h6>
-                </div>
-                <div class="footer__links-content">
-                  <ul class="footer__linklist">
-                    <li class="footer__linklist-item"> <a href="#">Terms & Conditions</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="#">Privacy Policy</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="#">FAQs</a></li>
-                    <li class="footer__linklist-item"> <a href="#">Support Center</a> </li>
-                  </ul>
-                </div>
-              </div>
-
-            </div>
-            <div class="col-md-2 col-sm-4">
-              <div class="footer__links">
-                <div class="footer__links-tittle">
-                  <h6>Company</h6>
-                </div>
-                <div class="footer__links-content">
-                  <ul class="footer__linklist">
-                    <li class="footer__linklist-item"> <a href="#">Careers</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="#">Updates</a>
-                    </li>
-                    <li class="footer__linklist-item"> <a href="#">Job</a> </li>
-                    <li class="footer__linklist-item"> <a href="#">Announce</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-        <div class="footer__bottom">
-          <div class="footer__end">
-            <div class="footer__end-copyright">
-              <p class=" mb-0">© 2024 All Rights Reserved By <a href="https://themeforest.net/user/thetork/portfolio"
-                  target="_blank">Thetork</a> </p>
-            </div>
-            <div>
-              <ul class="social">
-                <li class="social__item">
-                  <a href="#" class="social__link social__link--style22"><i class="fab fa-facebook-f"></i></a>
-                </li>
-                <li class="social__item">
-                  <a href="#" class="social__link social__link--style22 "><i class="fab fa-instagram"></i></a>
-                </li>
-                <li class="social__item">
-                  <a href="#" class="social__link social__link--style22"><i class="fa-brands fa-linkedin-in"></i></a>
-                </li>
-                <li class="social__item">
-                  <a href="#" class="social__link social__link--style22"><i class="fab fa-youtube"></i></a>
-                </li>
-                <li class="social__item">
-                  <a href="#" class="social__link social__link--style22 "><i class="fab fa-twitter"></i></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="footer__shape">
-      <span class="footer__shape-item footer__shape-item--1"><img src="{{ asset('assets/images/footer/1.png') }}"
-          alt="shape icon"></span>
-      <span class="footer__shape-item footer__shape-item--2"> <span></span> </span>
-    </div>
-  </footer>
-  <!-- ===============>> footer end here <<================= -->
+  <main class="goldbit-auth-main">
+    {{ $slot }}
+  </main>
 
 
 
@@ -302,7 +175,7 @@
 
 
 
-  <script src="{{ asset('assets/js/custom.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v={{ filemtime(public_path('assets/js/custom.js')) }}"></script>
 
 
 </body>

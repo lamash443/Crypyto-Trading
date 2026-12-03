@@ -1,14 +1,16 @@
 // =================== preloader js  ================== //
 document.addEventListener('DOMContentLoaded', function () {
     var preloader = document.querySelector('.preloader');
-    preloader.style.transition = 'opacity 0.5s ease';
-    // Hide the preloader 1 second (1000 milliseconds) after DOM content is loaded
-    setTimeout(function () {
-        preloader.style.opacity = '0';
+    if (preloader) {
+        preloader.style.transition = 'opacity 0.5s ease';
+        // Hide the preloader 1 second (1000 milliseconds) after DOM content is loaded
         setTimeout(function () {
-            preloader.style.display = 'none';
-        }, 500); // .5 seconds for the fade-out transition
-    }, 1000); // 1 second delay before starting the fade-out effect
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 500); // .5 seconds for the fade-out transition
+        }, 1000); // 1 second delay before starting the fade-out effect
+    }
 });
 // =================== preloader js end ================== //
 
@@ -22,31 +24,35 @@ switchThemeByUrl();
 updateThemeColor(localStorage.getItem('theme'))
 
 
-colorSwitcher.addEventListener('click', () => {
+if (colorSwitcher) {
+    colorSwitcher.addEventListener('click', () => {
 
-    const theme = localStorage.getItem('theme');
+        const theme = localStorage.getItem('theme');
 
-    if (theme && theme === 'dark') {
+        if (theme && theme === 'dark') {
 
-        updateThemeColor('light');
+            updateThemeColor('light');
 
-    } else {
-        updateThemeColor('dark');
+        } else {
+            updateThemeColor('dark');
 
-    }
+        }
 
-});
+    });
+}
 
 function updateThemeColor(themeMode = 'light') {
 
     document.documentElement.setAttribute('data-bs-theme', themeMode);
     localStorage.setItem('theme', themeMode)
 
-    if (themeMode === 'dark') {
-        colorSwitcher.classList.add('dark-switcher');
+    if (colorSwitcher) {
+        if (themeMode === 'dark') {
+            colorSwitcher.classList.add('dark-switcher');
 
-    } else {
-        colorSwitcher.classList.remove('dark-switcher');
+        } else {
+            colorSwitcher.classList.remove('dark-switcher');
+        }
     }
 
     changeImage(themeMode);
@@ -80,7 +86,9 @@ function changeImage(themeMode = 'light') {
 
     if (themeMode === "dark") {
 
-        icon.src = 'assets/images/icon/sun.svg';
+        if (icon) {
+            icon.src = '/assets/images/icon/sun.svg';
+        }
         var images = document.querySelectorAll('img.dark');
 
         for (var i = 0; i < images.length; i++) {
@@ -93,7 +101,9 @@ function changeImage(themeMode = 'light') {
             images[i].src = newSrc;
         }
     } else {
-        icon.src = 'assets/images/icon/moon.svg';
+        if (icon) {
+            icon.src = '/assets/images/icon/moon.svg';
+        }
         var images = document.querySelectorAll('img.dark');
 
         for (var i = 0; i < images.length; i++) {
@@ -169,26 +179,30 @@ menuLinks.forEach(function (link) {
 
 // Toggle header bar on click
 var headerBar = document.querySelector(".header-bar");
-headerBar.addEventListener("click", function () {
-    headerBar.classList.toggle("active");
-    var menu = document.querySelector(".menu");
-    if (menu) {
-        menu.classList.toggle("active");
-    }
-});
+if (headerBar) {
+    headerBar.addEventListener("click", function () {
+        headerBar.classList.toggle("active");
+        var menu = document.querySelector(".menu");
+        if (menu) {
+            menu.classList.toggle("active");
+        }
+    });
+}
 
 
 
 
 //Header
 var fixedTop = document.querySelector("header");
-window.addEventListener("scroll", function () {
-    if (window.scrollY > 300) {
-        fixedTop.classList.add("header-fixed", "fadeInUp");
-    } else {
-        fixedTop.classList.remove("header-fixed", "fadeInUp");
-    }
-});
+if (fixedTop) {
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            fixedTop.classList.add("header-fixed", "fadeInUp");
+        } else {
+            fixedTop.classList.remove("header-fixed", "fadeInUp");
+        }
+    });
+}
 
 
 // =================== header js end here =================== //
@@ -454,3 +468,32 @@ if (htmlTag.getAttribute('dir') === 'rtl') {
     toggleAllIconsDirection();
 }
 // =================== rtl icon direction chnage end here =================== //
+
+
+// =================== password visibility toggle start here =================== //
+(function () {
+    const eyeOpenSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const eyeSlashSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+
+    document.querySelectorAll('.form-pass__toggle, .form-pass__ctoggle').forEach(function (toggleBtn) {
+        const wrapper = toggleBtn.closest('.form-pass');
+        const input = wrapper ? wrapper.querySelector('input') : null;
+        if (!input) {
+            return;
+        }
+
+        toggleBtn.setAttribute('aria-label', 'Show password');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        toggleBtn.innerHTML = eyeOpenSvg;
+
+        toggleBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const isHidden = input.getAttribute('type') === 'password';
+            input.setAttribute('type', isHidden ? 'text' : 'password');
+            toggleBtn.innerHTML = isHidden ? eyeSlashSvg : eyeOpenSvg;
+            toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+        });
+    });
+})();
+// =================== password visibility toggle end here =================== //
