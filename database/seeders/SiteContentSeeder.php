@@ -61,8 +61,8 @@ class SiteContentSeeder extends Seeder
         LandingSection::updateOrCreate(
             ['page' => 'home', 'section' => 'banner'],
             [
-                'title' => 'Invest your money with <span class="text-brand">higher return</span>',
-                'subtitle' => 'Anyone can invest money into different currencies to increase their earnings with the help of Goldbit online.',
+                'title' => 'The future of <span class="text-brand">Crypto</span> is here.',
+                'subtitle' => 'Trade crypto and more on a platform you can trust. Achieve champion profits',
                 'button_text' => 'Get Started',
                 'button_link' => '/register',
                 'image' => 'assets/images/banner/home1/1.png',
@@ -78,9 +78,9 @@ class SiteContentSeeder extends Seeder
         LandingSection::updateOrCreate(
             ['page' => 'home', 'section' => 'about'],
             [
-                'title' => 'Meet our company unless miss the opportunity',
-                'subtitle' => 'Meet our company',
-                'content' => "Hey there! So glad you're here to explore and share in our passion for cryptocurrency. Goldbit provides powerful financial trading technology designed to transform your trading business.",
+                'title' => 'Explore crypto like Bitcoin, Ethereum, and Dogecoin.',
+                'subtitle' => 'Explore crypto',
+                'content' => 'Simply and securely buy, sell, and manage hundreds of cryptocurrencies.',
                 'button_text' => 'Explore More',
                 'button_link' => '#features',
                 'image' => 'assets/images/about/home1/1.png',

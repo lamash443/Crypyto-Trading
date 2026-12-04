@@ -55,6 +55,35 @@
           </div>
           <div class="menu-area">
             <ul class="menu menu--style1">
+              <li class="mobile-menu-actions d-lg-none">
+                <div class="mobile-menu-actions__row">
+                  @auth
+                    <a href="{{ route('dashboard') }}" class="trk-btn trk-btn--login">Dashboard</a>
+                    @if(auth()->user()->is_admin)
+                      <a href="/admin" class="trk-btn trk-btn--signup">Admin</a>
+                    @endif
+                  @else
+                    <a href="{{ route('login') }}" class="trk-btn trk-btn--login">Login</a>
+                    <a href="{{ route('register') }}" class="trk-btn trk-btn--signup">Register</a>
+                  @endauth
+                </div>
+              </li>
+              <li class="mobile-menu-search d-lg-none">
+                <form class="mobile-menu-search__form" id="mobileMenuSearchForm">
+                  <input type="search" id="mobileMenuSearchInput" class="form-control" placeholder="Search markets, features, earn..." autocomplete="off">
+                  <button type="submit" class="mobile-menu-search__btn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                </form>
+                <div id="mobileMenuSearchResults" class="mobile-menu-search__results d-none">
+                  <a href="#buy-crypto">Buy Crypto</a>
+                  <a href="#markets">Markets</a>
+                  <a href="#trade">Trade</a>
+                  <a href="#features">Features</a>
+                  <a href="#earn">Earn</a>
+                  <a href="#contact">Contact Us</a>
+                </div>
+              </li>
               <li class="menu-item-has-children">
                 <a href="#buy-crypto">Buy Crypto</a>
                 <ul class="submenu">
@@ -105,6 +134,9 @@
           </div>
           <div class="header-action">
             <div class="menu-area">
+              <button type="button" class="navbar-search-btn" data-bs-toggle="modal" data-bs-target="#navbarSearchModal" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
               <div class="header-btn">
                 @auth
                   <a href="{{ route('dashboard') }}" class="trk-btn trk-btn--login">
@@ -149,14 +181,14 @@
     </div>
     <div class="container">
       <div class="banner__wrapper">
-        <div class="row gy-5 gx-4">
-          <div class="col-lg-6 col-md-7">
+        <div class="row gy-5 gx-4 align-items-center">
+          <div class="col-lg-5 col-md-12">
             <div class="banner__content" data-aos="fade-right" data-aos-duration="1000">
               <div class="banner__content-coin">
                 <img src="{{ asset($banner?->metadata['coin_icon'] ?? 'assets/images/banner/home1/3.png') }}" alt="coin icon">
               </div>
-              <h1 class="banner__content-heading">{!! $banner?->title ?? 'Invest your money with <span>higher return</span>' !!}</h1> 
-              <p class="banner__content-moto">{{ $banner?->subtitle ?? 'Anyone can invest money into different currencies to increase their earnings with the help of Bitrader online.' }}</p>
+              <h1 class="banner__content-heading">{!! $banner?->title ?? 'The future of <span>Crypto</span> is here.' !!}</h1> 
+              <p class="banner__content-moto">{{ $banner?->subtitle ?? 'Trade crypto and more on a platform you can trust. Achieve champion profits' }}</p>
               <div class="banner__btn-group btn-group">
                 <a href="{{ $banner?->button_link ?? route('register') }}" class="trk-btn trk-btn--primary trk-btn--arrow">{{ $banner?->button_text ?? 'Get Started' }}
                   <span><i class="fa-solid fa-arrow-right"></i></span>
@@ -164,9 +196,9 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-6 col-md-5">
-            <div class="banner__thumb" data-aos="fade-left" data-aos-duration="1000">
-              <img src="{{ asset($banner?->image ?? 'assets/images/banner/home1/1.png') }}" alt="banner-thumb" class="dark">
+          <div class="col-lg-7 col-md-12">
+            <div class="banner__thumb banner__thumb--dashboard" data-aos="fade-left" data-aos-duration="1000">
+              <x-hero-trading-dashboard />
             </div>
           </div>
         </div>
@@ -216,31 +248,15 @@
       <div class="about__wrapper">
         <div class="row gx-5 gy-4 gy-sm-0 align-items-center">
           <div class="col-lg-6">
-            <div class="about__thumb pe-lg-5" data-aos="fade-right" data-aos-duration="800">
-              <div class="about__thumb-inner">
-                <div class="about__thumb-image floating-content">
-                  <img class="dark" src="{{ asset($about?->image ?? 'assets/images/about/1.png') }}" alt="about-image">
-                  <div class="floating-content__top-left" data-aos="fade-right" data-aos-duration="1000">
-                    <div class="floating-content__item">
-                      <h3> <span class="purecounter" data-purecounter-start="0" data-purecounter-end="10">10</span>+</h3>
-                      <p>Years Experience</p>
-                    </div>
-                  </div>
-                  <div class="floating-content__bottom-right" data-aos="fade-right" data-aos-duration="1000">
-                    <div class="floating-content__item">
-                      <h3> <span class="purecounter" data-purecounter-start="0" data-purecounter-end="25">25</span>K+</h3>
-                      <p>Satisfied Customers</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="about__thumb pe-lg-4" data-aos="fade-right" data-aos-duration="800">
+              <x-about-crypto-price-card />
             </div>
           </div>
           <div class="col-lg-6">
             <div class="about__content" data-aos="fade-left" data-aos-duration="800">
               <div class="about__content-inner">
-                <h2>{!! $about?->title ?? 'Meet <span>our company</span> unless miss the opportunity' !!}</h2>
-                <p class="mb-0">{{ $about?->content ?? "Hey there! So glad you stopped by to Meet Our Company. Bitrader is dedicated to providing top-notch trading technology and financial services to all clients worldwide." }}</p>
+                <h2>{!! $about?->title ?? 'Explore crypto like Bitcoin, Ethereum, and Dogecoin.' !!}</h2>
+                <p class="mb-0">{{ $about?->content ?? "Simply and securely buy, sell, and manage hundreds of cryptocurrencies." }}</p>
                 <div class="mt-4">
                   <a href="{{ $about?->button_link ?? '#features' }}" class="trk-btn trk-btn--border trk-btn--primary">{{ $about?->button_text ?? 'Explore More' }}</a>
                 </div>
@@ -712,6 +728,33 @@
   </footer>
   <!-- ===============>> footer end here <<================= -->
 
+  <!-- ===============>> Navbar Search Modal start here <<================= -->
+  <div class="modal fade" id="navbarSearchModal" tabindex="-1" aria-labelledby="navbarSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content navbar-search-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="navbarSearchModalLabel">Search</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="search" id="navbarSearchInput" class="form-control" placeholder="Search markets, features, earn, FAQ..." autocomplete="off">
+          </div>
+          <div id="navbarSearchResults" class="list-group list-group-flush">
+            <a href="#buy-crypto" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Buy Crypto</a>
+            <a href="#markets" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Markets</a>
+            <a href="#trade" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Trade</a>
+            <a href="#features" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Features</a>
+            <a href="#earn" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Earn</a>
+            <a href="#contact" class="list-group-item list-group-item-action" data-bs-dismiss="modal">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ===============>> Navbar Search Modal end here <<================= -->
+
   <!-- ===============>> scrollToTop start here <<================= -->
   <a href="#" class="scrollToTop scrollToTop--style1"><i class="fa-solid fa-arrow-up-from-bracket"></i></a>
   <!-- ===============>> scrollToTop ending here <<================= -->
@@ -724,6 +767,199 @@
   <script src="{{ asset('assets/js/fslightbox.js') }}"></script>
   <script src="{{ asset('assets/js/purecounter_vanilla.js') }}"></script>
   <script src="{{ asset('assets/js/custom.js') }}?v={{ filemtime(public_path('assets/js/custom.js')) }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var searchModal = document.getElementById('navbarSearchModal');
+      var searchInput = document.getElementById('navbarSearchInput');
+      var resultsList = document.getElementById('navbarSearchResults');
+      if (!searchModal || !searchInput || !resultsList) return;
+
+      var items = Array.from(resultsList.querySelectorAll('a'));
+      searchModal.addEventListener('shown.bs.modal', function () {
+        searchInput.value = '';
+        items.forEach(function (item) { item.classList.remove('d-none'); });
+        searchInput.focus();
+      });
+
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        items.forEach(function (item) {
+          var match = item.textContent.toLowerCase().includes(q);
+          item.classList.toggle('d-none', !match);
+        });
+      });
+
+      resultsList.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          setTimeout(function () {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }
+      });
+
+      var mobileSearchForm = document.getElementById('mobileMenuSearchForm');
+      var mobileSearchInput = document.getElementById('mobileMenuSearchInput');
+      var mobileResults = document.getElementById('mobileMenuSearchResults');
+      if (mobileSearchForm && mobileSearchInput && mobileResults) {
+        var mobileItems = Array.from(mobileResults.querySelectorAll('a'));
+        var closeMobileMenu = function () {
+          var bar = document.querySelector('.header-bar');
+          var menu = document.querySelector('.menu');
+          if (bar) bar.classList.remove('active');
+          if (menu) menu.classList.remove('active');
+        };
+
+        mobileSearchInput.addEventListener('input', function () {
+          var q = mobileSearchInput.value.trim().toLowerCase();
+          if (!q) {
+            mobileResults.classList.add('d-none');
+            return;
+          }
+          var anyMatch = false;
+          mobileItems.forEach(function (item) {
+            var match = item.textContent.toLowerCase().includes(q);
+            item.classList.toggle('d-none', !match);
+            if (match) anyMatch = true;
+          });
+          mobileResults.classList.toggle('d-none', !anyMatch);
+        });
+
+        mobileSearchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var firstMatch = mobileItems.find(function (item) {
+            return !item.classList.contains('d-none');
+          });
+          if (firstMatch) {
+            var target = document.querySelector(firstMatch.getAttribute('href'));
+            closeMobileMenu();
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        mobileResults.addEventListener('click', function (e) {
+          var link = e.target.closest('a[href^="#"]');
+          if (!link) return;
+          e.preventDefault();
+          var target = document.querySelector(link.getAttribute('href'));
+          closeMobileMenu();
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      var terminal = document.getElementById('heroTradingTerminal');
+      if (terminal) {
+        var sideBtns = terminal.querySelectorAll('.side-btn');
+        var submitBtn = document.getElementById('terminalSubmitBtn');
+        sideBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sideBtns.forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            if (submitBtn) {
+              var isSell = btn.dataset.side === 'sell';
+              submitBtn.textContent = isSell ? 'Sell BTC' : 'Buy BTC';
+              submitBtn.classList.toggle('is-sell', isSell);
+            }
+          });
+        });
+
+        var tfBtns = terminal.querySelectorAll('.tf-btn');
+        tfBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            tfBtns.forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+      }
+
+      var priceCard = document.getElementById('aboutCryptoPriceCard');
+      if (priceCard) {
+        var coinData = {
+          btc: {
+            name: 'Bitcoin', symbol: 'BTC', rank: '#1', icon: '₿', color: '#f7931a', textColor: '#ffffff',
+            price: '$104,752.00', change: '+2.37% (24h)', up: true,
+            low: '$102,290.38', high: '$105,429.31',
+            mcap: '$2.08T', vol: '$48.62B', supply: '19.87M BTC', ath: '$111,970.17',
+            pts: '0,108 38,102 76,110 114,92 152,86 190,94 228,74 266,62 304,68 342,42 380,30 420,24'
+          },
+          eth: {
+            name: 'Ethereum', symbol: 'ETH', rank: '#2', icon: 'Ξ', color: '#627eea', textColor: '#ffffff',
+            price: '$2,489.25', change: '+1.89% (24h)', up: true,
+            low: '$2,412.10', high: '$2,534.80',
+            mcap: '$300.4B', vol: '$18.95B', supply: '120.7M ETH', ath: '$4,891.70',
+            pts: '0,115 38,108 76,96 114,102 152,88 190,76 228,82 266,64 304,56 342,48 380,38 420,32'
+          },
+          doge: {
+            name: 'Dogecoin', symbol: 'DOGE', rank: '#8', icon: 'Ð', color: '#c2a633', textColor: '#ffffff',
+            price: '$0.1842', change: '+4.12% (24h)', up: true,
+            low: '$0.1745', high: '$0.1890',
+            mcap: '$27.54B', vol: '$1.42B', supply: '149.5B DOGE', ath: '$0.7376',
+            pts: '0,120 38,112 76,116 114,98 152,92 190,78 228,84 266,58 304,50 342,36 380,28 420,20'
+          },
+          bnb: {
+            name: 'BNB', symbol: 'BNB', rank: '#5', icon: 'B', color: '#f3ba2f', textColor: '#0b0e11',
+            price: '$647.51', change: '+1.33% (24h)', up: true,
+            low: '$635.20', high: '$654.90',
+            mcap: '$91.21B', vol: '$1.68B', supply: '140.8M BNB', ath: '$793.35',
+            pts: '0,100 38,96 76,104 114,90 152,84 190,88 228,72 266,68 304,58 342,52 380,42 420,34'
+          },
+          sol: {
+            name: 'Solana', symbol: 'SOL', rank: '#6', icon: 'S', color: '#9945ff', textColor: '#ffffff',
+            price: '$152.40', change: '-0.84% (24h)', up: false,
+            low: '$149.10', high: '$156.80',
+            mcap: '$79.45B', vol: '$3.21B', supply: '521.3M SOL', ath: '$294.33',
+            pts: '0,44 38,52 76,48 114,62 152,58 190,72 228,68 266,84 304,78 342,92 380,88 420,98'
+          }
+        };
+
+        var renderCoin = function (key) {
+          var d = coinData[key] || coinData.btc;
+          document.getElementById('gbCoinName').textContent = d.name;
+          document.getElementById('gbCoinSymbol').textContent = d.symbol;
+          document.getElementById('gbCoinRank').textContent = d.rank;
+          var iconEl = document.getElementById('gbCoinIcon');
+          iconEl.textContent = d.icon;
+          iconEl.style.background = d.color;
+          iconEl.style.color = d.textColor;
+          document.getElementById('gbCoinPrice').textContent = d.price;
+          var chgEl = document.getElementById('gbCoinChange');
+          chgEl.className = 'gb-price-card__change ' + (d.up ? 'is-up' : 'is-down');
+          chgEl.innerHTML = '<i class="fa-solid ' + (d.up ? 'fa-caret-up' : 'fa-caret-down') + '"></i> ' + d.change;
+          document.getElementById('gbCoinLow').textContent = d.low;
+          document.getElementById('gbCoinHigh').textContent = d.high;
+          document.getElementById('gbCoinMcap').textContent = d.mcap;
+          document.getElementById('gbCoinVol').textContent = d.vol;
+          document.getElementById('gbCoinSupply').textContent = d.supply;
+          document.getElementById('gbCoinAth').textContent = d.ath;
+          document.getElementById('gbCoinBuyBtn').textContent = 'Buy ' + d.name;
+          document.getElementById('gbCoinPair').textContent = d.symbol + '/USDT';
+
+          document.getElementById('gbCoinLine').setAttribute('points', d.pts);
+          document.getElementById('gbCoinArea').setAttribute('points', d.pts + ' 420,140 0,140');
+          var lastPt = d.pts.split(' ').pop().split(',');
+          document.getElementById('gbCoinDot').setAttribute('cx', lastPt[0]);
+          document.getElementById('gbCoinDot').setAttribute('cy', lastPt[1]);
+        };
+
+        priceCard.querySelectorAll('.coin-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            priceCard.querySelectorAll('.coin-pill').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            renderCoin(btn.dataset.coin);
+          });
+        });
+
+        priceCard.querySelectorAll('.tf-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            priceCard.querySelectorAll('.tf-pill').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+      }
+    });
+  </script>
 
 </body>
 
